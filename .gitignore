@@ -5,3 +5,6 @@ venv/
 .env
 *.pyc
 .DS_Store
+
+# Modelos entrenados (pesados: mejor_rf.joblib ~98 MB; se regeneran corriendo los notebooks)
+reports/*.joblib
