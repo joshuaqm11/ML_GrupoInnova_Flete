@@ -36,10 +36,34 @@ notebooks/03_modelo_lineal.ipynb              Fabio
 notebooks/04_modelos_arboles.ipynb            Joseph
 notebooks/05_evaluacion_comparativa.ipynb     Joshua
 notebooks/06_interpretabilidad_y_negocio.ipynb Joseph + Fernanda
-notebooks/Proyecto3_GrupoInnova.ipynb         ENTREGABLE FINAL (Joshua integra)
+notebooks/Proyecto3_GrupoInnova.ipynb         ENTREGABLE FINAL: integra 00–06 + conclusiones (Joshua)
+reports/Proyecto3_GrupoInnova.html            el notebook final exportado a HTML (se abre sin Python)
 reports/                         métricas y figuras
 presentacion/                    diapositivas (12–15 láminas, 20 min)
 ```
+
+## Resultados
+
+Todos los modelos se evaluaron sobre el **mismo Test independiente** (22 040 ítems, 20 %, `random_state=42`):
+
+| Modelo | Responsable | RMSE | MAE | R² |
+|---|---|---|---|---|
+| Cotizar con la mediana (línea base) | Joshua | 16.14 | 7.70 | −0.05 |
+| Regresión lineal | Fabio | 9.60 | 5.00 | 0.63 |
+| Ridge (`alpha ≈ 3.16`) — Modelo 1 | Fabio | 9.60 | 5.00 | 0.63 |
+| Árbol de decisión (`max_depth=16`) | Joseph | 9.04 | 4.32 | 0.67 |
+| Random Forest — Modelo 2 | Joseph | 7.77 | 3.71 | 0.76 |
+| **HistGradientBoosting — seleccionado** | Joseph | **7.59** | **3.76** | **0.77** |
+
+- **Modelo seleccionado: HistGradientBoosting.** Mejor RMSE y R² en Test y en validación cruzada, menos sobreajuste,
+  menos error en los envíos caros y mucho más liviano que el Random Forest (segunda opción). Ver notebook `05`.
+- **Valor para el negocio:** frente a cotizar con la mediana, el error promedio baja de 7.70 a **3.76 reales por ítem
+  (−51 %)** y el 82 % de los ítems queda con un error de 5 reales o menos.
+- **Qué mueve el flete:** la distancia (`mismo_estado`, estado del cliente), el tamaño y el peso, y en menor medida el precio.
+- **Recomendaciones:** priorizar vendedores del mismo estado, revisar el embalaje cerca de los umbrales de ≈ 3.3 kg y
+  ≈ 60 000 cm³, y cotizar con el modelo con una regla aparte para envíos de más de 10 kg a otro estado. Ver notebook `06`.
+
+La tabla completa (incluye métricas de Train) está en [`reports/metricas_modelos.csv`](reports/metricas_modelos.csv).
 
 ## Cómo ejecutar
 
@@ -47,6 +71,13 @@ presentacion/                    diapositivas (12–15 láminas, 20 min)
 pip install -r requirements.txt
 jupyter notebook   # abrir los notebooks desde la carpeta notebooks/
 ```
+
+- **Entregable:** abrir `notebooks/Proyecto3_GrupoInnova.ipynb` y hacer *Kernel → Restart & Run All*. Tarda varios
+  minutos por las búsquedas de hiperparámetros de los árboles. Si solo se quiere leer, abrir
+  `reports/Proyecto3_GrupoInnova.html` en el navegador.
+- **Notebooks individuales:** si se corren por separado, el orden es `00 → 06` (el `05` lee las métricas que
+  registran el `03` y el `04`).
+- Regenerar el HTML: `jupyter nbconvert --to html notebooks/Proyecto3_GrupoInnova.ipynb --output-dir reports`
 
 En Google Colab: clonar el repo (`!git clone <url>`), `%cd` a `notebooks/` y ejecutar.
 
