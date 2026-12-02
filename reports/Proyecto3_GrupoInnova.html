@@ -12003,14 +12003,6 @@ Mejores parámetros: {'modelo__max_depth': 16, 'modelo__min_samples_leaf': 20} �
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/usr/local/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
-  warnings.warn(
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>RandomizedSearchCV RF: 10.4 min
 Mejores parámetros: {'modelo__n_estimators': 300, 'modelo__min_samples_leaf': 3, 'modelo__max_features': 1.0, 'modelo__max_depth': 20} · RMSE CV = 8.331
@@ -12515,7 +12507,7 @@ Mejores parámetros: {'modelo__n_estimators': 300, 'modelo__min_samples_leaf': 3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="2.2-Guardar-el-mejor-modelo-para-el-notebook-05-(Joshua)-y-el-06-(importancia)">2.2 Guardar el mejor modelo para el notebook 05 (Joshua) y el 06 (importancia)<a class="anchor-link" href="#2.2-Guardar-el-mejor-modelo-para-el-notebook-05-(Joshua)-y-el-06-(importancia)">¶</a></h4><p>Se guarda el <strong>Pipeline completo</strong> (preprocesador + bosque), así quien lo cargue solo hace <code>modelo.predict(X_test)</code> con las columnas originales, sin repetir el preprocesamiento. Se comprime (<code>compress=3</code>) porque un bosque con árboles profundos ocupa mucho.</p>
+<h4 id="2.2-Guardar-el-mejor-modelo-para-la-evaluaci%C3%B3n-(05)-y-la-importancia-de-variables-(06)">2.2 Guardar el mejor modelo para la evaluación (05) y la importancia de variables (06)<a class="anchor-link" href="#2.2-Guardar-el-mejor-modelo-para-la-evaluaci%C3%B3n-(05)-y-la-importancia-de-variables-(06)">¶</a></h4><p>Se guarda el <strong>Pipeline completo</strong> (preprocesador + bosque), así quien lo cargue solo hace <code>modelo.predict(X_test)</code> con las columnas originales, sin repetir el preprocesamiento. Se comprime (<code>compress=3</code>) porque un bosque con árboles profundos ocupa mucho.</p>
 </div>
 </div>
 </div>
@@ -14954,7 +14946,7 @@ recomendaciones del notebook 06 se sostienen.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="2.2-Las-5-variables-principales-en-lenguaje-de-negocio-(para-Fernanda-%E2%86%92-recomendaciones)">2.2 Las 5 variables principales en lenguaje de negocio (para Fernanda → recomendaciones)<a class="anchor-link" href="#2.2-Las-5-variables-principales-en-lenguaje-de-negocio-(para-Fernanda-%E2%86%92-recomendaciones)">¶</a></h4><table>
+<h4 id="2.2-Las-5-variables-principales-en-lenguaje-de-negocio">2.2 Las 5 variables principales en lenguaje de negocio<a class="anchor-link" href="#2.2-Las-5-variables-principales-en-lenguaje-de-negocio">¶</a></h4><table>
 <thead>
 <tr>
 <th>#</th>
@@ -14996,7 +14988,7 @@ recomendaciones del notebook 06 se sostienen.</li>
 </tr>
 </tbody>
 </table>
-<p><strong>Ideas que se desprenden para la sección 4 (Fernanda decide cuáles usar):</strong></p>
+<p><strong>Ideas que se desprenden para las recomendaciones (sección 4):</strong></p>
 <ul>
 <li><strong>Tamaño + peso explican la mayor parte del costo</strong> (+8.7 de RMSE si se pierden): revisar embalajes de los productos que quedan justo por encima de los umbrales de volumen o de 3.3 kg puede bajar el flete de forma directa.</li>
 <li><strong>Distancia:</strong> priorizar vendedores del mismo estado del cliente (o centros de distribución regionales) es la segunda palanca más fuerte (≈ 9 reales por ítem).</li>
@@ -15312,7 +15304,7 @@ más de 10 kg llega a 12.7 reales por ítem (notebook 05, sección 4). Ahí apun
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.-Tres-(o-m%C3%A1s)-recomendaciones-estrat%C3%A9gicas-%E2%80%94-Fernanda">4. Tres (o más) recomendaciones estratégicas — Fernanda<a class="anchor-link" href="#4.-Tres-(o-m%C3%A1s)-recomendaciones-estrat%C3%A9gicas-%E2%80%94-Fernanda">¶</a></h3>
+<h3 id="4.-Tres-recomendaciones-estrat%C3%A9gicas-%E2%80%94-Fernanda">4. Tres recomendaciones estratégicas — Fernanda<a class="anchor-link" href="#4.-Tres-recomendaciones-estrat%C3%A9gicas-%E2%80%94-Fernanda">¶</a></h3>
 </div>
 </div>
 </div>
